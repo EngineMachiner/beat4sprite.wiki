@@ -17,7 +17,7 @@
 |    playCommands() | Plays all the commands according to the beat4sprite parameters.        | 1. Actor object (self).                                         |
 |        getDelay() | Gets a delay according to the sprite states and song beat. | 1. Actor object (self).                                         |
 |    getTweenRate() | getDelay() * beat4sprite Parameter tween rate                          | 1. Actor object (self).                                         |
-|   getEffectRate() | getDelay() * EffectPeriod parameter data                   | 1. Actor object (self). <br> 2. Optional effect name that reads the beat4sprite EffectPeriod parameter table values.                       |
+|   getEffectRate() | getDelay() * EffectPeriod parameter data                   | <br> 1. Actor object (self). <br> 2. Optional effect name that reads the beat4sprite EffectPeriod parameter table values. <br><br>                       |
 
 
 ***
