@@ -15,7 +15,7 @@ These operations are already defined in the parameters metatable (template) so I
 
 |      Function     |                         Description                        |                            Parameters                           |
 | ----------------: | :--------------------------------------------------------- | :-------------------------------------------------------------- |
-|      hasCommand() | Checks if the actual parameter set has that command.       | 2. Command name.                                                |
+|      hasCommand() | Checks if the actual parameter set has that command and returns the index if it has it.      | 2. Command name.                                                |
 |      addCommand() | Adds the command name to the parameter list.               | 2. Command name.                                                |
 |   removeCommand() | Removes the command name in the parameter list.            | 2. Command name.                                                |
 
@@ -25,14 +25,14 @@ These operations are already defined in the parameters metatable (template) so I
 | ----------------: | :--------------------------------------------------------- | :-------------------------------------------------------------- |
 |          create() | Creates and links internals based off raw inputs.          | 1. Table with data.                                             |
 | createInternals() | create() + returning directly internals instead of raw inputs. | 1. Table with data.                                         |
-|            Load() | create() + direct loading of actors.                       | 1. Table with data.                                             |
+|            Load() | create() and returns the actors based on the internals.    | 1. Table with data.                                             |
 
 ### Operations between parameters
 
 |      Function     |                         Description                        |                            Parameters                           |
 | ----------------: | :--------------------------------------------------------- | :-------------------------------------------------------------- |
-|           tweak() | Tweaks beat4sprite parameters using other parameters.      | <br> 1. Former beat4sprite parameters. <br> 2. Tweaks to be added. <br><br>                                             |
-|            copy() | Makes a deep copy of a beat4sprite parameter or deep copy and tweak directly. | <br> 1. The parameters to be copied. <br> 2. Optional tweaks to be added. <br><br>                         |
+|           tweak() | Tweaks beat4sprite parameters using other parameters.     | <br> 1. Former beat4sprite parameters. <br> 2. Tweaks to be added. <br><br>                                             |
+|            copy() | Returns a deep copy of a beat4sprite parameter or returns deep copy and tweaks it directly. | <br> 1. The parameters to be copied. <br> 2. Optional tweaks to be added. <br><br>                         |
 
 ### Parameter creation - Keys and values.
 
