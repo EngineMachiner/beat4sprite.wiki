@@ -4,7 +4,7 @@
 
 |       Value       |                         Description                        |                            Parameters                           |
 | ----------------: | :--------------------------------------------------------- | :-------------------------------------------------------------- |
-|           Actor() | Creates a special Actor object based off the engine one.   | 1. Optional parameters set that sets all the actor attributes.  |
+|           Actor() | Creates a special Actor object based off the engine one.   | 1. Optional beat4sprite parameters set that sets all the actor attributes.  |
 |      ActorFrame() | Creates a special ActorFrame object.                       | 1. Command name to be queued.                                   |
 |     mainCommand() | Adds sync to tweens and effects and object functions.      | 1. Actor object (self).                                         |
 |    setFunctions() | Adds functions to the object.                              | 1. Actor object (self).                                         |
@@ -14,16 +14,16 @@
 |       Value       |                         Description                        |                            Parameters                           |
 | ----------------: | :--------------------------------------------------------- | :-------------------------------------------------------------- |
 |            init() | Initializes the actor depending on the class.              | 1. Actor object (self).                                         |
-|    playCommands() | Plays all the commands according to the parameters.        | 1. Actor object (self).                                         |
+|    playCommands() | Plays all the commands according to the beat4sprite parameters.        | 1. Actor object (self).                                         |
 |        getDelay() | Gets a delay according to the sprite states and song beat. | 1. Actor object (self).                                         |
-|    getTweenRate() | getDelay() * Parameter tween rate                          | 1. Actor object (self).                                         |
-|   getEffectRate() | getDelay() * EffectPeriod parameter data                   | 1. Actor object (self). <br> 2. Optional effect name that reads the EffectPeriod parameter table values.                       |
+|    getTweenRate() | getDelay() * beat4sprite Parameter tween rate                          | 1. Actor object (self).                                         |
+|   getEffectRate() | getDelay() * EffectPeriod parameter data                   | 1. Actor object (self). <br> 2. Optional effect name that reads the beat4sprite EffectPeriod parameter table values.                       |
 
 
 ***
 
 ## Actor
-A beat4sprite actor reads it's parameters to create the object from a class and use other parameters to build attributes.
+A beat4sprite actor reads it's beat4sprite parameters to create the object from a class and to build attributes.
 It also handles song sync, update functions and has sync functions that are linked to the parameters.
 
 
