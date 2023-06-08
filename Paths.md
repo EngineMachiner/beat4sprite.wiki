@@ -15,5 +15,5 @@
 
 |       Value       |                   Description                    |                            Parameters                           |
 | ----------------: | :----------------------------------------------- | :-------------------------------------------------------------- |
-|      getBGAFile() |  Gets a file from a BGAnimations folder.         | 1. BGAnimation folder name. <br> 2. File name or "default.lua". |
-|       randomBGA() |  Gets a random BGAnimation script.               |                                                                 |
+|      getBGAFile() |  Gets a file path from a BGAnimations folder.    | 1. BGAnimation folder name. <br> 2. File name or "default.lua". |
+|       randomBGA() |  Gets a random BGAnimation script path.          |                                                                 |
