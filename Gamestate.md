@@ -1,3 +1,5 @@
+* Based on GameState.lua
+
 ## beat4sprite.GAMESTATE
 
 |       Value       |                         Description                        |
