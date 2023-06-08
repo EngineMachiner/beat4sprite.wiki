@@ -7,6 +7,17 @@
 |     mainCommand() | Adds sync to tweens and effects and object functions.      | 1. Actor object (self).                                         |
 |    setFunctions() | Adds functions to the object.                              | 1. Actor object (self).                                         |
 
+## Functions that can be called by the object
+
+|       Value       |                         Description                        |                            Parameters                           |
+| ----------------: | :--------------------------------------------------------- | :-------------------------------------------------------------- |
+|            init() | Initializes the actor depending on the class.              | 1. Actor object (self).                                         |
+|    playCommands() | Plays all the commands according to the parameters.        | 1. Actor object (self).                                         |
+|        getDelay() | Gets a delay according to the sprite states and song beat. | 1. Actor object (self).                                         |
+|    getTweenRate() | getDelay() * Parameter tween rate                          | 1. Actor object (self).                                         |
+|   getEffectRate() | getDelay() * EffectPeriod parameter data                   | 1. Actor object (self). <br> 2. Optional effect name that reads the EffectPeriod parameter table values.                       |
+
+
 ***
 
 ## Actor
