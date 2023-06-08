@@ -1,9 +1,3 @@
-## Constants
-
-|   Value       |               Description              |
-| ------------: | :------------------------------------- |
-|               |                                        |
-
 ## Functions
 
 |       Value       |                           Description                         |                            Parameters                           |
