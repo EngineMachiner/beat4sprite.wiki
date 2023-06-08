@@ -1,3 +1,5 @@
+* Based on Sprite.lua
+
 ## Functions
 
 |       Value       |                           Description                         |                            Parameters                           |
