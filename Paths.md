@@ -1,3 +1,5 @@
+* Based on beat4sprite.lua
+
 # beat4sprite.Paths
 
 ## Constants
