@@ -1,4 +1,5 @@
 * Based on Update.lua
+
 All these functions are used each frame or tick in the actor object's update function handled by the actor frame parent.
 
 ## beat4sprite.Update
