@@ -1,4 +1,6 @@
-## beat4sprite.Config - Config.lua
+* Based on Config.lua
+
+## beat4sprite.Config
 
 |       Value       |                         Description                        |
 | ----------------: | :--------------------------------------------------------- |
