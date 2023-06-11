@@ -1,7 +1,7 @@
 
 beat4sprite parameters are user inputs or instructions that can output different results.
 
-These parameters are written as a Lua table type.
+These parameters are written as a Lua key-value table.
 
 In this page you can find all the generic parameters, their descriptions and value types.
 
