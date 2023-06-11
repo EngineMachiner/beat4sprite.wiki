@@ -57,7 +57,7 @@ Parameters that can be read by many templates generally.
 | Spin | Tries to spin sprites or elements. |
 | Alpha | Handles alpha on fading tweens or just as a one time alpha diffuse |
 | Run | Function to be run in certain scope of the template for additional customs. |
-| Backwards | Tries to do the sequence or motion backwards. Not all templates have this one so check the template script. |
+| Backwards | Tries to do the sequence or motion backwards. <br> Not all templates have this one so check the template script. |
 | numberOf | Handles the number of elements to appear. <br> Except for Tile.lua that does it with Columns and Rows parameters. |
 
 
