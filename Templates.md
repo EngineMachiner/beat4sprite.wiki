@@ -11,8 +11,8 @@ Each template may be different in action or motion.
 
 |      Key     |                         Value                        |
 | ----------------: | :--------------------------------------------------------- |
-| Set | Parameters to be loaded and to cycle. The parameters can have a custom time cycle using the **CycleTime** key. |
-| Cycle | Table - { <pre> Time - How long should the cycle last. <br> Offset - How off will it wait at first sleep. <br></pre> } |
+| Set | Parameters to be loaded and to cycle. <br> The parameters can have a custom time cycle using the **CycleTime** key. |
+| Cycle | <pre> Table - { <br>      Time - How long should the cycle last. <br>      Offset - How off will it wait at first sleep. <br> } </pre> |
 
 ## Actor.lua
 Shows and hides the actors in the cycle instantly.
@@ -67,9 +67,9 @@ Makes sprites bounce and move in the depth.
 ## Line.lua
 Sprites aligned that move in the depth.
 
-* The **Type** parameter is the name of the movement type and can be set to "Line" for a different type of motion.
-* The **Setting** parameter is an number index that runs one of the settings functions in the template script. I'd suggest to not touch this unless you know what you're doing.
-* The **Direction** parameter is a 2 coordenates vector that display the line of elements aligned. This parameter is ignored if the movement type is "Line".
+* The **Type** parameter is the name of the movement type and can be set to "Line" for a different type of motion. <br><br>
+* The **Setting** parameter is an number index that runs one of the settings functions in the template script. <br> I'd suggest to not touch this unless you know what you're doing. <br><br>
+* The **Direction** parameter is a 2 coordenates vector that display the line of elements aligned. <br> This parameter is ignored if the movement type is "Line". <br><br>
 * The **Flat** parameter is a bool that flattens the sprite appearance.
 
 ## Particles.lua
@@ -96,8 +96,8 @@ Sprites that move in depth positioned in a radius and can be moving in a spiral.
 
 Texture deformation.
 
-The **Type** parameter is the number that sets a type of deformation for the template. Not all the next template have this parameter.
-The **Layers** parameter is the number of layers to be set in the deformation wave.
+* The **Type** parameter is the number that sets a type of deformation for the template. <br> Not all the next templates have this parameter. <br><br>
+* The **Layers** parameter is the number of layers to be set in the deformation wave.
 
 ## Bob.lua
 Bobs the texture of a sprite.
@@ -123,8 +123,8 @@ The **Amplitude** parameter is a number that sets how intense the deformation is
 ## Spacing.lua
 Makes the texture move and wiggle in a direction.
 
-The **Length** parameter is a number that sets the length of deformation in the spacing.
-The **Direction** parameter is a 2 coordernates vector that sets the deformation direction.
+* The **Length** parameter is a number that sets the length of deformation in the spacing.
+* The **Direction** parameter is a 2 coordernates vector that sets the deformation direction.
 
 ## Wag.lua
 Wags the texture intensely.
@@ -185,4 +185,4 @@ Bouncing DVD Logo Screensaver simulator. It puts a number of sprites and makes t
 
 ***
 
-Remember that this isn't completely described so sometimes it's good to see if there are some extra parameters or something around.
+Remember, This isn't completely described so sometimes it's good to see if there are some extra parameters or something around in the template's code.
