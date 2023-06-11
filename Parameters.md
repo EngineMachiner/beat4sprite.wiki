@@ -49,6 +49,7 @@ Parameters that can be read by many templates generally.
 | EffectMagnitude | Handles the effect magnitude with a 3 coordenates vector. |
 | EffectOffset | Self-explanatory. |
 | Color | Color or table with colors that can set a color once or set as fading effect color. |
+| Rainbow | Colors the rainbow. |
 | Blend | String with the blending type or true for 'add' blending. |
 | Zoom | Handles zoom() |
 | zoomXYZ | Handles zoom with a 3 coordenates vector. |
@@ -57,6 +58,6 @@ Parameters that can be read by many templates generally.
 | Alpha | Handles alpha on fading tweens or just as a one time alpha diffuse |
 | Run | Function to be run in certain scope of the template for additional customs. |
 | Backwards | Tries to do the sequence or motion backwards. Not all templates have this one so check the template script. |
-| numberOf | Handles the number of elements to appear. Exception for Tile.lua that does it with Columns and Rows parameters. |
+| numberOf | Handles the number of elements to appear. <br> Except for Tile.lua that does it with Columns and Rows parameters. |
 
 
