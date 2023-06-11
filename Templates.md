@@ -5,19 +5,35 @@ Cyclic templates cycles through a number of beat4sprite actors.
 
 They use the "Set" parameter table that contains parameters for these actors to be created, ordered and cycled through.
 
-Each may be different in action or motion.
+Each template may be different in action or motion.
+
+### Parameters
+
+|      Key     |                         Value                        |
+| ----------------: | :--------------------------------------------------------- |
+| Set | Parameters to be loaded and to cycle. The parameters can have a custom time cycle using the **CycleTime** key. |
+| Cycle | Table - { <pre> Time - How long should the cycle last. <br> Offset - How off will it wait at first sleep. <br></pre> } |
 
 ## Actor.lua
 Shows and hides the actors in the cycle instantly.
 
 ## Explode.lua
-Sprites that explode from the center to the screen borders.
+Sprites that explode from the center to the screen borders. 
+
+* The **Angle**, **AmplitudeAngle** and **randomAmplitude** parameters control the template angles.
+* The **Cross** parameter can skip sprites in the spreading matrix.
 
 ## Mask.lua
 Makes a sandwich between sprites in a back layer and a front layer that have a mask. ( 1st005B as reference )
 
+* The **Mask** parameter will be loaded with the mask texture.
+
 ## SplitScreen.lua
+This template uses the File parameter with a table of paths instead.
 Cycles sprites in a back layer static and sprites in the front that split in four pieces and move to the corners of the screen.
+
+* The **Alphas** parameter should have a table with the indexes for files.
+* The **Step** parameter (number) will show how the template load the files per index.
 
 ## Sprite.lua
 It's a simplified script of Actor.lua that uses sprites instead of actors in a more direct way. It hot loads the files while queueing.
