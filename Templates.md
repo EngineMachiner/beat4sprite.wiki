@@ -42,13 +42,12 @@ It's a simplified script of Actor.lua that uses sprites instead of actors in a m
 
 Kaleidoscopes that have scrolling textures and have a very pretty symmetry.
 
-* The "Texture" folder scripts contains the scripts to create the texture to be used in the polygon.
+The "Texture" folder scripts contains the scripts to create the texture to be used in the polygon.
 
 * The **RadialScroll** parameter is true by default and loads the texture that spins in the kaleidoscope.
 * The **Sides** parameter is the number of sides for the polygon.
 * The **TexturePosition** parameter is a 2 coordenates vector table that offsets the kaleidoscope texture.
 * The **Velocity** parameter is a 3 coordenates vector table, 'x' and 'y' being the texture scrolling and 'z' the spinning.
-
 
 ## Comb.lua
 Hexagons mirrored between each other with textures similar to a comb.
@@ -95,7 +94,10 @@ Sprites that move in depth positioned in a radius and can be moving in a spiral.
 
 # WarpingEffects
 
-Texture moving.
+Texture deformation.
+
+The **Type** parameter is the number that sets a type of deformation for the template. Not all the next template have this parameter.
+The **Layers** parameter is the number of layers to be set in the deformation wave.
 
 ## Bob.lua
 Bobs the texture of a sprite.
@@ -106,14 +108,23 @@ Moves the texture in a flag motion that can be either horizontally or vertically
 ## IllusionX.lua
 Extends the texture across the x axis back and forward.
 
+**This template doesn't use the "Type" nor the "Layers" parameters.**
+
 ## IllusionY.lua
 Extends the texture across the y axis back and forward.
+
+**This template doesn't use the "Type" nor the "Layers" parameters.**
 
 ## Pulse.lua
 Makes the texture pulse in and out.
 
+The **Amplitude** parameter is a number that sets how intense the deformation is.
+
 ## Spacing.lua
 Makes the texture move and wiggle in a direction.
+
+The **Length** parameter is a number that sets the length of deformation in the spacing.
+The **Direction** parameter is a 2 coordernates vector that sets the deformation direction.
 
 ## Wag.lua
 Wags the texture intensely.
@@ -123,31 +134,55 @@ Wags the texture intensely.
 ## LineXY.lua
 Moves sprites through lines across the screen with a bit of offset.
 
+* Has **mainAngle**, **StaticAngle** and **SpinAngle** parameters.
+* Has **Backwards** parameter.
+
 ## RandomBGA.lua
 Picks and draws a random BGAnimation.
 
 ## RandomPos.lua
 Draws sprites in different random positions and sizes all across the screen.
 
+* Has **numberOf** parameter.
+* **Rotation** parameter is a bool.
+
 ## SpecialMirror.lua
 Draws the texture and makes it mirror against itself.
 
 ## SpiralStaticTrace.lua
-Draws sprites in a spiral direction statically.
+Draws sprites in a spiral direction statically using Tile.lua **columns** and * rows.
 
 ## Texture.lua
 Creates a texture with parameters and uses Tile.lua for it's processing.
 
-## Tile.lua
+* The **TextureZoom** parameter is a 2 coordenates vector that tweaks the texture on pre-render.
+* The **isInverted** parameter can invert the color of the texture if the template is using a blend.
 
-* Script that can tile sprites to each other in rows and columns. 
-* Can scroll sprites in a custom way.
-* Can mirror symmetrically.
-* Make visibility patterns.
-* Spin them in custom ways.
-* Pulse them.
-* Fade them with alpha smoothly.
-* And much more!
+## Tile.lua
+Script that can tile sprites to each other in rows and columns.
+
+* The **Pos** 2 coordenates vector parameter moves the whole template off this vector.
+* The **Spacing** 2 coordenates vector parameter spaces the tiling matrix more.
+* The **Mirror** parameter table or bool can mirror the sprites symmetrically.
+
+* The **Scroll** parameter 2 coordenates vector parameter can scroll sprites in a custom way.
+* The **ScrollOffset** parameter bool offsets the scrolling by the moving direction using **Scroll**.
+* The **Reversed** parameter bool makes the scrolling go back and forward repeating.
+* The **SkippyScroll** parameter bool moves the template instantaneously.
+
+* The **Cross** parameter table makes visibility patterns.
+* The **Alpha** bool parameter can do alpha diffuse tweenings.
+* The **Blink** bool sets a blink effect.
+* The **Fade** 2 coordenates vector shows a fade with colors through the tiling (like the diffuse shift effect). <br> It is synced as well to the scroll.
+* The **FadeAmplitude** number parameter shows how wide the fading wave is.
+
+* This template can use the **Spin**, **Pulse** and **DiffuseRamp** bool parameters.
 
 ## Wallbumps.lua
 Bouncing DVD Logo Screensaver simulator. It puts a number of sprites and makes them bounce on the screen walls.
+
+* The **Skippy** bool parameter shows a quicker skippy motion of this template.
+
+***
+
+Remember that this isn't completely described so sometimes it's good to see if there are some extra parameters or something around.
