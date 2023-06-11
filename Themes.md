@@ -9,7 +9,6 @@ beat4sprite.SoundWaves to get it.
 |       Value       |                           Description                         |
 | ----------------: | :------------------------------------------------------------ |
 |         ThemePath | Gets the table with preferences data (SubTheme and Colors).   |
-|            quad() | Creates and returns a colored quad based on color preferences.|
 
 ## Functions
 
