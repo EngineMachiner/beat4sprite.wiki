@@ -46,6 +46,7 @@ Parameters that can be read by many templates generally.
 | Run | Function to be run in certain scope of the template for additional customs. |
 | Color | Color or table with colors that can set a color once or set as fading effect color. |
 | Blend | String with the blending type or true for 'add' blending. |
+| Rotation | 3 coordenates vector for the element to be tweaked. |
 | Spin | Tries to spin sprites or elements. |
 | Backwards | Tries to do the sequence or motion backwards. Not all templates have this one so check the template script. |
 | Script | A relative path to the template script to use. |
