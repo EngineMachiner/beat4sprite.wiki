@@ -34,3 +34,13 @@ These operations are already defined in the parameters metatable (template) so I
 |           tweak() | Tweaks beat4sprite parameters using other parameters.     | <br> 1. Former beat4sprite parameters. <br> 2. Tweaks to be added. <br><br>                                             |
 |            copy() | Returns a deep copy of a beat4sprite parameter or returns deep copy and tweaks it directly. | <br> 1. The parameters to be copied. <br> 2. Optional tweaks to be added. <br><br>                         |
 
+## Generic parameters
+
+Parameters that can be read by many templates generally.
+
+|      Key     |                         Value                        |
+| ----------------: | :--------------------------------------------------------- |
+| File | The path of the file to be drawn. Mostly for sprites. |
+| Run | Function to be run in certain scope of the template for additional customs. |
+| Blend | String with the blending type or true for 'add' blending. |
+| Spin | Tries to spin sprites or elements. |
