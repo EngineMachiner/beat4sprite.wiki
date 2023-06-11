@@ -5,6 +5,8 @@ These parameters are written as a Lua key-value table.
 
 In this page you can find all the generic parameters, their descriptions and value types.
 
+For specific parameters per template, check the [Templates](https://github.com/EngineMachiner/beat4sprite/wiki/Templates).
+
 But first I'll describe what basic operations and functions parameters have alone and with each other.
 
 ## Operations
