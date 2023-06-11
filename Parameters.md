@@ -7,7 +7,7 @@ In this page you can find all the parameters, their descriptions and value types
 
 But first I'll describe what basic operations and functions parameters have alone and with each other.
 
-## OPERATIONS
+## Operations
 
 These operations are already defined in the parameters metatable (template) so I'm skipping the first parameter for this commands part.
 
