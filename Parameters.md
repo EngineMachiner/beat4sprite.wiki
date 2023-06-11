@@ -33,8 +33,8 @@ These operations are already defined in the parameters metatable (template) so I
 
 |      Function     |                         Description                        |                            Parameters                           |
 | ----------------: | :--------------------------------------------------------- | :-------------------------------------------------------------- |
-|           tweak() | Tweaks beat4sprite parameters using other parameters.     | <br> 1. Former beat4sprite parameters. <br> 2. Tweaks to be added. <br><br>                                             |
-|            copy() | Returns a deep copy of a beat4sprite parameter or returns deep copy and tweaks it directly. | <br> 1. The parameters to be copied. <br> 2. Optional tweaks to be added. <br><br>                         |
+|           tweak() | Tweaks beat4sprite parameters using other parameters.     | <br> 1. Former beat4sprite parameters. <br><br> 2. Tweaks to be added. <br><br>                                             |
+|            copy() | Returns a deep copy of a beat4sprite parameter or returns deep copy and tweaks it directly. | <br> 1. The parameters to be copied. <br><br> 2. Optional tweaks to be added. <br><br>                         |
 
 ## Generic parameters
 
