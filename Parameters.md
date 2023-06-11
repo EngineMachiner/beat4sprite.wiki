@@ -44,5 +44,16 @@ Parameters that can be read by many templates generally.
 | ----------------: | :--------------------------------------------------------- |
 | File | The path of the file to be drawn. Mostly for sprites. |
 | Run | Function to be run in certain scope of the template for additional customs. |
+| Color | Color or table with colors that can set a color once or set as fading effect color. |
 | Blend | String with the blending type or true for 'add' blending. |
 | Spin | Tries to spin sprites or elements. |
+| Backwards | Tries to do the sequence or motion backwards. Not all templates have this one so check the template script. |
+| Script | A relative path to the template script to use. |
+| EffectMagnitude | Handles effects. |
+| numberOf | Handles the number of elements to appear. Exception for Tile.lua that does it with Columns and Rows parameters. |
+| tweenRate | Handles tweens speeds or rates. |
+| Zoom | Handles zoom() |
+| zoomXYZ | Handles zoom with a 3 coordenates vector. |
+| Alpha | Handles alpha on fading tweens or just as a one time alpha diffuse |
+
+
