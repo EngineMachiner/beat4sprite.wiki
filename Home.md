@@ -1,19 +1,28 @@
 Welcome to the beat4sprite wiki.
 
-## Introduction
+# Introduction
 
 beat4sprite has **its own actors** and a **Builder** metaclass to create sets of synced animations based on **scripts**. The actors inherit the features of the game engine classes and tapLua's implementation. The main function of these actors is for their animation to be synced to the game current song beat.
 
-## Builders
+Common use [functions](https://github.com/EngineMachiner/beat4sprite/blob/master/beat4sprite.lua):
+```lua
+beat4sprite.Load( scriptName ) -- Tries to load a script from `beat4sprite/Scripts`
+beat4sprite.filePath( animationName, optionalFile ) -- Returns a BGAnimations path in case you're referencing another animation.
+beat4sprite.randomAnimation() -- Returns a random animation from the game BGAnimations folder.
+beat4sprite.songBackgroundPath()
+```
+
+# Builders
 
 Builders create animations easily and simply based on scripts. A builder can contain sub builders inside it to stack animations one after another.
+On creation, builders have their own spawn [setup](https://github.com/EngineMachiner/beat4sprite/blob/master/Builder/Setup.lua).
 
 ```lua
 -- A simple builder. By default the script is Tile.lua for tiling sprites together fitting screen.
 
 beat4sprite.Builder {
 
-    Texture = "A_Folder_In_Resources/myTexture.png",
+    Texture = "myFolder/myTexture.png", -- Located at beat4sprite/Resources/...
 
     ... -- Any attributes or properties I want the builder to have.
 
@@ -23,16 +32,14 @@ beat4sprite.Builder {
 
 beat4sprite.Builder {
 
-    { Texture = "A_Folder_In_Resources/myTexture.png", ... }, -- Builder 1
-    { Texture = "A_Folder_In_Resources/myTexture2.png", ... }, -- Builder 2
-    { Texture = "A_Folder_In_Resources/myTexture3.png", ... } -- Builder 3
+    { Texture = "myFolder/myTexture.png", ... }, -- Builder 1
+    { Texture = "myFolder/myTexture2.png", ... }, -- Builder 2
+    { Texture = "myFolder/myTexture3.png", ... } -- Builder 3
 
 }
 
 -- Some properties like Scale and Filter can be inherited by the nested builders.
 ```
-
-They can be merged if compared using `merge()`.
 
 `Load()` returns the animation.
 
@@ -40,7 +47,7 @@ They can be merged if compared using `merge()`.
 
 beat4sprite.Builder.Load { -- Returns the animation and actors directly.
 
-    Texture = "A_Folder_In_Resources/myTexture.png",
+    Texture = "myFolder/myTexture.png",
 
     ... -- Any attributes or properties I want the builder to have.
 
@@ -48,13 +55,23 @@ beat4sprite.Builder.Load { -- Returns the animation and actors directly.
 
 --- Another example...
 
-local builder = beat4sprite.Builder { ... }
+local builder = beat4sprite.Builder { ... }            ... -- Does changes to the builder.
 
 return builder:Load()
 
 ```
 
-Builders have default values, but they can be changed writing a function to create custom Builders. Like the Retro builder function in [Builder.lua](https://github.com/EngineMachiner/beat4sprite/blob/master/Builder/Builder.lua):
+Builders can be merged using `merge()`.
+
+```lua
+
+local A = beat4sprite.Builder { ... }            local B = beat4sprite.Builder { ... }
+
+A:merge(B) -- Returns a new builder based on the merge of builder B onto builder A.
+
+```
+
+Builders have default values, but they can be changed by writing a function to create custom Builders. Like the Retro builder function in [Builder.lua](https://github.com/EngineMachiner/beat4sprite/blob/master/Builder/Builder.lua):
 
 ```lua
 local function Retro(input)
@@ -64,7 +81,13 @@ local function Retro(input)
 end
 ```
 
-## Actors
+### Commands
+Builders commands are arrays that contain the names of the commands that will be played in the scripts. [They have a couple of operations](https://github.com/EngineMachiner/beat4sprite/blob/master/Builder/Commands.lua).
+
+### Paths
+Textures are located in `beat4sprite/Resources/` and scripts in `beat4sprite/Scripts/`. If the path starts with `/` it's considered an absolute path and if it starts with `"./"` it will be considered a relative path to where the script was executed from.
+
+# Actors
 
 - The actors can be found in [Actor.lua](https://github.com/EngineMachiner/beat4sprite/blob/master/Actor/Actor.lua) and their additional functions can be found in [Functions.lua](https://github.com/EngineMachiner/beat4sprite/blob/master/Actor/Functions.lua).
 
@@ -72,7 +95,7 @@ end
 
 - Functions related to frame to frame updates are at [Update.lua](https://github.com/EngineMachiner/beat4sprite/blob/master/Actor/Update.lua).
 
-### Commands
+## Commands
 
 [Commands.lua](https://github.com/EngineMachiner/beat4sprite/blob/master/Actor/Commands.lua) contains functions for animations that are cyclic (queue themselves forever) and they work as commands for the actor table.
 
@@ -81,5 +104,3 @@ local Commands = beat4sprite.Actor.Commands             local SpinX = Commands.S
 
 beat4sprite.Sprite { SpinCommand = SpinX } -- Sprite that will eventually spin forever.
 ```
-
-
