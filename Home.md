@@ -80,6 +80,16 @@ local function Retro(input)
 
 end
 ```
+A builder can have a layers table for convenience:
+```lua
+local Actor1 = Def.Actor {}        local Actor2 = Def.ActorFrame {...}
+
+beat4sprite.Builder {
+
+    Layers = { Back = { Actor1 }, Front = { Actor2 } }
+
+}
+```
 
 ### Commands
 Builders commands are arrays that contain the names of the commands that will be played in the scripts. [They have a couple of operations](https://github.com/EngineMachiner/beat4sprite/blob/master/Builder/Commands.lua).
