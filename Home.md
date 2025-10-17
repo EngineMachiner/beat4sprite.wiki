@@ -20,7 +20,7 @@ On creation, builders have their own spawn [setup](https://github.com/EngineMach
 ```lua
 -- A simple builder. By default the script is Tile.lua for tiling sprites together fitting screen.
 
-beat4sprite.Builder {
+local myBuilder = beat4sprite.Builder {
 
     Texture = "myFolder/myTexture.png", -- Located at beat4sprite/Resources/...
 
@@ -30,7 +30,7 @@ beat4sprite.Builder {
 
 -- A set of builders in a builder...
 
-beat4sprite.Builder {
+local myBuilder = beat4sprite.Builder {
 
     { Texture = "myFolder/myTexture.png", ... }, -- Builder 1
     { Texture = "myFolder/myTexture2.png", ... }, -- Builder 2
@@ -45,7 +45,7 @@ beat4sprite.Builder {
 
 ```lua
 
-beat4sprite.Builder.Load { -- Returns the animation and actors directly.
+return beat4sprite.Builder.Load { -- Returns the animation and actors directly.
 
     Texture = "myFolder/myTexture.png",
 
@@ -84,7 +84,7 @@ A builder can have a layers table for convenience:
 ```lua
 local Actor1 = Def.Actor {}        local Actor2 = Def.ActorFrame {...}
 
-beat4sprite.Builder {
+local myBuilder = beat4sprite.Builder {
 
     Layers = { Back = { Actor1 }, Front = { Actor2 } }
 
