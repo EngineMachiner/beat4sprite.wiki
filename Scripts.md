@@ -10,6 +10,11 @@ Each script returns a texture that morphs and the song background. The backgroun
 ## Tile
 It does all the texture tiling.
 
+Consider using the Zoom parameter carefully as it tries fit a number of sprites in your dynamic texture and it could cause frames dropping / bad performance. If you're using the same sprite in xy directions you may just use customtexturerect() through the Output parameter and use the ScreenScale parameter.
+```
+Builder { Output = { OnCommand=function(self) self:customtexturerect(...) end }, ScreenScale = true }
+```
+
 ---
 
 - Each script can have different arguments and functionality based on the builder attributes so read the script if you need to.
