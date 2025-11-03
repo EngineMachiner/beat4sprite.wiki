@@ -8,7 +8,7 @@ Each script returns a texture that morphs and the song background. The backgroun
 `Depth/Actors.lua` is internal so you shouldn't be using it.
 
 ## Tile
-It does all the texture tiling.
+It does all the texture tiling and it's the default script set in the builders.
 
 Consider using the Zoom parameter carefully as it tries fit a number of sprites in your dynamic texture and it could cause frames dropping / bad performance. If you're using the same sprite in xy directions you may just use customtexturerect() through the Output parameter and use the ScreenScale parameter.
 ```
