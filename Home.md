@@ -123,15 +123,15 @@ For example, beat4sprite OutFox soundwaves [animations](https://github.com/Engin
 
 There are some common issues that can happen when creating global BGAnimations for gameplay. This is what I have gathered:
 
-* Consider that scripts using actor frame textures (like Tile.lua) won't work properly in older legacy builds due to the limitation of that OpenGL version with non power of two textures.
+* bea4sprite scripts using actor frame textures like Tile.lua won't work properly in older legacy builds due to the limitation of OpenGL with non power of two sized textures.
 
 * Using Actor:playcommand() can cause unexpected behaviors if the animation is replayed. It's recommended to use Actor:queuecommand() instead specially when queuing tweens forever.
 
-* Returning an actor different to an actor frame using OnCommand can cause functions to not work. GainFocusCommand does work.
+* Returning an actor different to an actor frame using OnCommand can cause functions to not work. GainFocusCommand may work.
 
-```lua
--- Sets the size and centers the quad but diffusing doesn't work.
-return Def.Quad { OnCommand=function(self) self:setsize(128,128):Center():diffuse(Color.Red) end }
-```
+  ```lua
+  -- Sets the size and centers the quad but diffusing doesn't work.
+  return Def.Quad { OnCommand=function(self) self:setsize(128,128):Center():diffuse( Color.Red ) end }
+  ```
 
-It's recommended to always work with an actor frame as the main parent of the script.
+  It's recommended to always work with an actor frame as the main parent of the script.
