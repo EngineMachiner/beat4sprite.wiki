@@ -125,7 +125,7 @@ There are some common issues that can happen when creating global BGAnimations f
 
 * beat4sprite scripts using actor frame textures like Tile.lua won't work properly in older legacy builds due to the limitation of OpenGL with non power of two sized textures.
 
-* Using Actor:playcommand() can cause unexpected behaviors sometimes if the animation is replayed. It's recommended to use Actor:queuecommand() instead specially when queuing tweens forever. An exception is when Cycle.lua is used.
+* Using Actor:playcommand() can cause unexpected behaviors sometimes if the animation is replayed. Specially when there's a lot of tweening.
 
 * If the main returned actor uses OnCommand some functions won't work. GainFocusCommand will work.
 
