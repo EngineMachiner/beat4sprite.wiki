@@ -118,3 +118,20 @@ beat4sprite.Sprite { SpinCommand = SpinX } -- Sprite that will eventually spin f
 beat4sprite can load theme modules in `beat4sprite/Modules/` for specific theme gameplay animations.
 
 For example, beat4sprite OutFox soundwaves [animations](https://github.com/EngineMachiner/beat4sprite-OutFox/tree/soundwaves) have their own [module](https://github.com/EngineMachiner/beat4sprite-OutFox/blob/soundwaves/Modules/beat4sprite/Modules/SoundWaves.lua) that has functions related to the theme. These functions are used in the animations to achieve a similar look to the theme.
+
+# Game engine aspects
+
+There are some common issues that can happen when creating global BGAnimations for gameplay. This is what I have gathered:
+
+* Consider that scripts using actor frame textures (like Tile.lua) won't work properly in older legacy builds due to the limitation of that OpenGL version with non power of two textures.
+
+* Using Actor:playcommand() can cause unexpected behaviors if the animation is replayed. It's recommended to use Actor:queuecommand() instead specially when queuing tweens forever.
+
+* Returning an actor different to an actor frame using OnCommand can cause functions to not work. GainFocusCommand does work.
+
+```lua
+-- Sets the size and centers the quad but diffusing doesn't work.
+return Def.Quad { OnCommand=function(self) self:setsize(128,128):Center():diffuse(Color.Red) end }
+```
+
+It's recommended to always work with an actor frame as the main parent of the script.
