@@ -127,11 +127,9 @@ There are some common issues that can happen when creating global BGAnimations f
 
 * Using Actor:playcommand() can cause unexpected behaviors if the animation is replayed. It's recommended to use Actor:queuecommand() instead specially when queuing tweens forever.
 
-* Returning an actor different to an actor frame using OnCommand can cause functions to not work. GainFocusCommand may work.
+* If the main returned actor uses OnCommand some functions won't work. GainFocusCommand will work.
 
   ```lua
   -- Sets the size and centers the quad but diffusing doesn't work.
   return Def.Quad { OnCommand=function(self) self:setsize(128,128):Center():diffuse( Color.Red ) end }
   ```
-
-  It's recommended to always work with an actor frame as the main parent of the script.
