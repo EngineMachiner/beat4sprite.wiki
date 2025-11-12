@@ -123,7 +123,7 @@ For example, beat4sprite OutFox soundwaves [animations](https://github.com/Engin
 
 There are some common issues that can happen when creating global BGAnimations for gameplay. This is what I have gathered:
 
-* bea4sprite scripts using actor frame textures like Tile.lua won't work properly in older legacy builds due to the limitation of OpenGL with non power of two sized textures.
+* beat4sprite scripts using actor frame textures like Tile.lua won't work properly in older legacy builds due to the limitation of OpenGL with non power of two sized textures.
 
 * Using Actor:playcommand() can cause unexpected behaviors if the animation is replayed. It's recommended to use Actor:queuecommand() instead specially when queuing tweens forever.
 
