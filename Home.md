@@ -127,6 +127,8 @@ There are some common issues that can happen when creating global BGAnimations f
 
 * Consider that OnCommand and GainFocusCommand will execute each time the animation is replayed. The engine internally resets the state of all the animation on replay.
 
+* To ensure your animations work properly on replay have two animations in your BGAnimations folder, one containing the original animation and the other one using loadfile() to load the former and then proceed to test the behavior on gameplay.
+
 * If the main returned actor uses OnCommand some functions won't work. GainFocusCommand will work.
 
   ```lua
