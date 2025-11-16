@@ -117,7 +117,7 @@ beat4sprite.Sprite { SpinCommand = SpinX } -- Sprite that will eventually spin f
 # Theme modules
 beat4sprite can load theme modules in `beat4sprite/Modules/` for specific theme gameplay animations.
 
-For example, beat4sprite OutFox soundwaves [animations](https://github.com/EngineMachiner/beat4sprite-OutFox/tree/soundwaves) have their own [module](https://github.com/EngineMachiner/beat4sprite-OutFox/blob/soundwaves/Modules/beat4sprite/Modules/SoundWaves.lua) that has functions related to the theme. These functions are used in the animations to achieve a similar look to the theme.
+For example, beat4sprite OutFox soundwaves [animations](https://github.com/EngineMachiner/beat4sprite-Animations/tree/soundwaves) have their own [module](https://github.com/EngineMachiner/beat4sprite-Animations/blob/soundwaves/Modules/beat4sprite/Modules/SoundWaves.lua) that has functions related to the theme. These functions are used in the animations to achieve a similar look to the theme.
 
 # Game engine aspects
 
