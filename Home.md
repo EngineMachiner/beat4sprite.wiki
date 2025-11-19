@@ -119,7 +119,7 @@ beat4sprite can load theme modules in `beat4sprite/Modules/` for specific theme 
 
 For example, beat4sprite OutFox soundwaves [animations](https://github.com/EngineMachiner/beat4sprite-Animations/tree/soundwaves) have their own [module](https://github.com/EngineMachiner/beat4sprite-Animations/blob/soundwaves/Modules/beat4sprite/Modules/SoundWaves.lua) that has functions related to the theme. These functions are used in the animations to achieve a similar look to the theme.
 
-# Game engine aspects
+# Engine aspects
 
 There are some common issues that can happen when creating global BGAnimations for gameplay. This is what I have gathered:
 
