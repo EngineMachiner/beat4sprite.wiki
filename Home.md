@@ -129,6 +129,8 @@ There are some common issues that can happen when creating global BGAnimations f
 
 * To ensure your animations work properly on replay have two animations only in your BGAnimations folder, one containing the original animation and the other one using loadfile() to load the former and then proceed to test the behavior on gameplay.
 
+* Adding children dynamically can cause crashes if not handled properly.
+
 * If the main returned actor uses OnCommand some functions won't work. GainFocusCommand will work.
 
   ```lua
