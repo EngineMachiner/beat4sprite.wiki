@@ -56,3 +56,8 @@ return beat4sprite.ActorFrame {
 
 }
 ```
+
+---
+```lua
+return beat4sprite.BaseFrame {...} -- A more custom animation should be contained in a BaseFrame to handle visibility when it's not active.
+```
