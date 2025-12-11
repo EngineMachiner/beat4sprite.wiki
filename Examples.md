@@ -25,7 +25,7 @@ return beat4sprite.Builder.Load {
 
 local SoundWaves = beat4sprite.Modules.SoundWaves           local planeAxes = Astro.Vector.planeAxes -- { 'x', 'y' }
 
-return beat4sprite.ActorFrame {
+return beat4sprite.BaseFrame { -- The BaseFrame handles visibility when the animation is not active.
 
     SoundWaves.Quad() .. { OnCommand=function(self) self:Center() end },
 
@@ -55,9 +55,4 @@ return beat4sprite.ActorFrame {
     }
 
 }
-```
-
----
-```lua
-return beat4sprite.BaseFrame {...} -- A more custom animation should be contained in a BaseFrame to handle visibility when it's not active.
 ```
