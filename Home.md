@@ -14,8 +14,8 @@ beat4sprite.songBackgroundPath()
 
 # Builders
 
-Builders create animations easily and simply based on scripts. A builder can contain sub builders inside it to stack animations one after another.
-On creation, builders have their own spawn [setup](https://github.com/EngineMachiner/beat4sprite/blob/master/Builder/Setup.lua).
+Builders create animations easily and simply based on scripts. A builder can contain nested builders inside it to stack animations one after another.
+On creation, builders have their own [setup](https://github.com/EngineMachiner/beat4sprite/blob/master/Builder/Setup.lua).
 
 ```lua
 -- A simple builder. By default the script is Tile.lua for tiling sprites together fitting screen.
@@ -38,7 +38,6 @@ local myBuilder = beat4sprite.Builder {
 
 }
 
--- Some properties like Scale and Filter can be inherited by the nested builders.
 ```
 
 `Load()` returns the animation.
@@ -61,47 +60,40 @@ return builder:Load()
 
 ```
 
-Builders can be merged using `merge()`.
+Builders can be merged using `merge()`. This function merges the initial inputs of the builder.
 
 ```lua
 
 local A = beat4sprite.Builder { ... }            local B = beat4sprite.Builder { ... }
 
-A:merge(B) -- Returns a new builder based on the merge of builder B onto builder A.
+A:merge(B) -- Returns a new builder based on builder B merged onto builder A.
 
 ```
 
-Builders have default values, but they can be changed by writing a function to create custom Builders. Like the Retro builder function in [Builder.lua](https://github.com/EngineMachiner/beat4sprite/blob/master/Builder/Builder.lua):
-
-```lua
-local function Retro(input)
-
-    local scale = SCREEN_HEIGHT / 240           input.Scale = scale           input.Filter = false             return Builder(input)
-
-end
-```
 A builder can have a layers table for convenience:
 ```lua
 local Actor1 = Def.Actor {}        local Actor2 = Def.ActorFrame {...}
 
 local myBuilder = beat4sprite.Builder {
 
-    Layers = { Back = { Actor1 }, Front = { Actor2 } }
+    Layers = { Back = Actor1, Front = Actor2 }
 
 }
 ```
 
+A custom inherited builder implementation can be done. [Retro.lua](https://github.com/EngineMachiner/beat4sprite/blob/master/Builder/Retro.lua) is an example.
+
 ### Commands
-Builders commands are arrays that contain the names of the commands that will be played in the scripts. [They have a couple of operations](https://github.com/EngineMachiner/beat4sprite/blob/master/Builder/Commands.lua).
+Builders commands are arrays that contain the names of the commands that will be played in the scripts. The [indexes control the order of execution](https://github.com/EngineMachiner/beat4sprite/blob/master/Builder/Commands.lua) of the commands.
 
 ### Paths
-Textures are located in `beat4sprite/Resources/` and scripts in `beat4sprite/Scripts/`. If the path starts with `/` it's considered an absolute path and if it starts with `"./"` it will be considered a relative path to where the script was executed from.
+Textures are located in `beat4sprite/Resources/` and scripts in `beat4sprite/Scripts/`. Absolute and relative paths work as usual but consider using `tapLua.resolvePath()` to solve relative paths when returning a tail call since this is a current limitation.
 
 # Actors
 
-- The actors can be found in [Actor.lua](https://github.com/EngineMachiner/beat4sprite/blob/master/Actor/Actor.lua) and their additional functions can be found in [Functions.lua](https://github.com/EngineMachiner/beat4sprite/blob/master/Actor/Functions.lua).
+- Actors can be found in [Actor.lua](https://github.com/EngineMachiner/beat4sprite/blob/master/Actor/Actor.lua) and their functions can be found in [Functions.lua](https://github.com/EngineMachiner/beat4sprite/blob/master/Actor/Functions.lua).
 
-- Sprites additional functions can be found in [Sprite.lua](https://github.com/EngineMachiner/beat4sprite/blob/master/Actor/Sprite.lua).
+- Sprites functions can be found in [Sprite.lua](https://github.com/EngineMachiner/beat4sprite/blob/master/Actor/Sprite.lua).
 
 - Functions related to frame to frame updates are at [Update.lua](https://github.com/EngineMachiner/beat4sprite/blob/master/Actor/Update.lua).
 
@@ -123,11 +115,11 @@ For example, beat4sprite OutFox soundwaves [animations](https://github.com/Engin
 
 There are some common issues that can happen when creating global BGAnimations for gameplay. This is what I have gathered:
 
-* beat4sprite scripts using actor frame textures like Tile.lua won't work properly in older legacy builds due to the limitation of OpenGL with non power of two sized textures.
+* beat4sprite scripts using actor frame textures won't work properly in older legacy builds due to the limitation of OpenGL with non power of two sized textures.
 
 * Consider that OnCommand and GainFocusCommand will execute each time the animation is replayed. The engine internally resets the state of all the animation on replay.
 
-* To ensure your animations work properly on replay have two animations only in your BGAnimations folder, one containing the original animation and the other one using loadfile() to load the former and then proceed to test the behavior on gameplay.
+* To ensure that animations scripts work properly on replay. Try having two animations only in your BGAnimations folder, one containing the original animation and the other one using loadfile() to load the former and then proceed to test the behavior on gameplay.
 
 * Adding children dynamically can cause crashes if not handled properly.
 
@@ -137,3 +129,5 @@ There are some common issues that can happen when creating global BGAnimations f
   -- Sets the size and centers the quad but diffusing doesn't work.
   return Def.Quad { OnCommand=function(self) self:setsize(128,128):Center():diffuse( Color.Red ) end }
   ```
+
+* This is based on the game engine behaviour in [Background.cpp](https://github.com/stepmania/stepmania/blob/5_1-new/src/Background.cpp#L796)
