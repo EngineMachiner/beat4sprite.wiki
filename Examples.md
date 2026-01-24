@@ -12,7 +12,7 @@ return beat4sprite.Builder.Load {
     -- Sets the texture path and the front layer with a soundwaves quad at the front.
     Texture = "OutFox/SoundWaves/A 6x10.png",          Layers = { Front = Quad },
 
-    -- Set the sprite animation starting from frame 1 to frame 60 and set the zoom.
+    -- Set the sprite animation starting from frame 1 to frame 60 and set the zoom. The "First" key is 1 by default.
     States = { First = 1, Last = 60 },          Zoom = 2.85
 
 }
@@ -31,7 +31,7 @@ return beat4sprite.BaseFrame { -- The BaseFrame handles visibility when the anim
 
     beat4sprite.Builder.Load {
 
-        Zoom = 3,           Blend = 'add',          Colors = { Color.White, Color.Red }, -- Sets the colors for the effect to use next.
+        Zoom = 3,           Blend = "add",          Colors = { Color.White, Color.Red }, -- Sets the colors for the effect to use next.
 
 	Texture = "OutFox/SoundWaves/A 6x10.png",         States = { Last = 60,    Position = true }, -- Position sets an animation offset based on the tile position.
         
