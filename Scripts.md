@@ -1,19 +1,14 @@
 ## Kaleidoscopes
-`Polygon.lua` returns a polygon with mirrored textures and `Tile.lua` returns a number of polygons tiled together.
+`Polygon.lua` returns a polygon with mirrored textures and `Tile.lua` returns sprites tiled together.
 
 ## Morphing
-Each script returns a texture that morphs and the song background. The background can be changed by overriding the back layer of the builder.
+Each script returns and shows a texture that morphs and the song background. The background can be changed by overriding the back layer of the builder.
 
 ## Particles
-`Depth/Actors.lua` is internal so you shouldn't be using it.
+`Depth/Actors.lua` is internal so you shouldn't be using it unless you're creating your custom particles script.
 
 ## Tile
-It does all the texture tiling and it's the default script set in the builders.
-
-Consider using the Zoom parameter carefully as it tries fit a number of sprites in your dynamic texture and it could cause frames dropping / bad performance. If you're using the same sprite in xy directions you may just use customtexturerect() through the Output parameter and use the ScreenScale parameter.
-```
-Builder { Output = { OnCommand=function(self) self:customtexturerect(...) end }, ScreenScale = true }
-```
+It does all the texture tiling and it's the default script set in the builders. Consider that using dynamic tiles in higher numbers could be very expensive.
 
 ---
 
