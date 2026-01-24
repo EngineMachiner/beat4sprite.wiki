@@ -12,4 +12,4 @@ It does all the texture tiling and it's the default script set in the builders. 
 
 ---
 
-- Each script can have different arguments and functionality based on the builder attributes so read the script if you need to.
+- Each script has different keys and values that are passed on by the builder input. This can be found in [here](https://github.com/EngineMachiner/beat4sprite/tree/master/Scripts).
